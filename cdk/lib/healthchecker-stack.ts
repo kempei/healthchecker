@@ -16,6 +16,7 @@ export interface HealthCheckerStackProps extends cdk.StackProps {
   auth0Audience: string;
   auth0ClientId: string;
   sesFromEmail: string;
+  allowedEmails: string[];
 }
 
 export class HealthCheckerStack extends cdk.Stack {
@@ -103,6 +104,7 @@ export class HealthCheckerStack extends cdk.Stack {
         AUTH0_DOMAIN: props.auth0Domain,
         AUTH0_AUDIENCE: props.auth0Audience,
         ALLOWED_ORIGIN: dashboardUrl,
+        ALLOWED_EMAILS: props.allowedEmails.join(','),
       },
       bundling: {
         externalModules: ['@aws-sdk/*'],

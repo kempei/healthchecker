@@ -421,9 +421,20 @@ aws ssm put-parameter \
     "auth0Domain": "your-tenant.us.auth0.com",
     "auth0ClientId": "<healthchecker用アプリのClient ID>",
     "auth0Audience": "<healthchecker用APIのIdentifier>",
-    "sesFromEmail": "no-reply@yourdomain.com"
+    "sesFromEmail": "no-reply@yourdomain.com",
+    "allowedEmails": ["your-email@example.com"]
   }'
 ```
+
+`allowedEmails` にはダッシュボードへのアクセスを許可する Auth0 ユーザーのメールアドレスを列挙する。空配列の場合は全ユーザーを許可する。
+
+> **注意**: Auth0 Access Token にはデフォルトで `email` クレームが含まれない。以下の Auth0 Action を **Login / Post Login** トリガーに追加すること。
+>
+> ```js
+> exports.onExecutePostLogin = async (event, api) => {
+>   api.accessToken.setCustomClaim('email', event.user.email);
+> };
+> ```
 
 ### CDK デプロイ
 

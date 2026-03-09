@@ -9,6 +9,7 @@ interface HealthCheckerConfig {
   auth0ClientId: string;
   auth0Audience: string;
   sesFromEmail: string;
+  allowedEmails: string[];
 }
 
 async function main() {
