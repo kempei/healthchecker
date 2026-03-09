@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Checker</title>
+  <script src="https://cdn.jsdelivr.net/npm/@auth0/auth0-spa-js@2/dist/auth0-spa-js.production.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Health Checker</h1>
+    <div id="auth-section">
+      <span id="user-email"></span>
+      <select id="tz-select" title="タイムゾーン">
+        <option value="Asia/Tokyo">JST (UTC+9)</option>
+        <option value="Asia/Seoul">KST (UTC+9)</option>
+        <option value="UTC">UTC</option>
+        <option value="America/New_York">EST/EDT</option>
+        <option value="America/Los_Angeles">PST/PDT</option>
+        <option value="Europe/London">GMT/BST</option>
+        <option value="Europe/Paris">CET/CEST</option>
+      </select>
+      <button id="logout-btn" hidden>ログアウト</button>
+      <button id="login-btn">ログイン</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="loading-view">
+      <p>読み込み中...</p>
+    </div>
+
+    <div id="monitors-view" hidden>
+      <div class="toolbar">
+        <h2>モニター一覧</h2>
+        <button id="add-monitor-btn" class="btn-primary">+ モニター追加</button>
+      </div>
+      <div id="monitor-list"></div>
+    </div>
+
+    <div id="detail-view" hidden>
+      <button id="back-btn" class="btn-secondary">&larr; 一覧に戻る</button>
+      <div id="detail-content"></div>
+      <canvas id="response-chart"></canvas>
+      <div id="incident-list"></div>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal-overlay" hidden>
+    <div id="modal">
+      <h3 id="modal-title">モニター追加</h3>
+      <form id="monitor-form">
+        <label>名前<input type="text" name="name" required></label>
+        <label>タイプ
+          <select name="type">
+            <option value="http">HTTP</option>
+            <option value="tcp">TCP</option>
+          </select>
+        </label>
+        <label id="url-field">URL<input type="url" name="url" placeholder="https://example.com"></label>
+        <label id="host-field" hidden>ホスト<input type="text" name="host"></label>
+        <label id="port-field" hidden>ポート<input type="number" name="port" min="1" max="65535"></label>
+        <label>チェック間隔
+          <select name="interval_minutes">
+            <option value="1">1分</option>
+            <option value="5" selected>5分</option>
+            <option value="10">10分</option>
+            <option value="15">15分</option>
+            <option value="30">30分</option>
+            <option value="60">60分</option>
+          </select>
+        </label>
+        <label>タイムアウト（秒）<input type="number" name="timeout_seconds" value="30" min="5" max="60"></label>
+        <label>期待するステータスコード（カンマ区切り）
+          <input type="text" name="expected_status_codes" value="200" placeholder="200,302">
+        </label>
+        <label>キーワード（任意）<input type="text" name="keyword" placeholder="レスポンスに含まれるべき文字列"></label>
+        <label>通知メール（カンマ区切り）
+          <input type="text" name="notification_emails" placeholder="admin@example.com">
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" name="enabled" checked> 有効
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">保存</button>
+          <button type="button" id="modal-cancel-btn" class="btn-secondary">キャンセル</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
