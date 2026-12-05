@@ -13,7 +13,7 @@ AWS 上で動作する自己ホスト型ヘルスチェックシステム。仕�
 ## 技術スタック
 
 - **IaC**: AWS CDK (TypeScript)
-- **Lambda ランタイム**: Node.js 22.x
+- **Lambda ランタイム**: Node.js 26.x
 - **ダッシュボード**: Vanilla JS + Chart.js + Auth0 SPA SDK
 - **データストア**: S3 JSON ファイル（DynamoDB 不使用）
 - **API**: Lambda Function URL（API Gateway 不使用）

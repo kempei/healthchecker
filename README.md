@@ -179,7 +179,7 @@ TCP チェックの場合は `url` の代わりに `host` と `port` を使用�
   - 指定ホスト・ポートへの TCP 接続を試みレスポンスタイムを計測
   - 接続成功 → `up`、失敗またはタイムアウト → `down`
 
-- **ランタイム**: Node.js 22.x
+- **ランタイム**: Node.js 26.x
 - **タイムアウト**: 60 秒
 - **メモリ**: 256MB
 
@@ -190,7 +190,7 @@ TCP チェックの場合は `url` の代わりに `host` と `port` を使用�
 - **認証**: Authorization ヘッダーの Bearer トークン（Auth0 JWT）を Lambda 内で検証
   - Auth0 の JWKS エンドポイントから公開鍵を取得して署名検証
   - `audience` と `issuer` を検証
-- **ランタイム**: Node.js 22.x
+- **ランタイム**: Node.js 26.x
 
 ---
 
@@ -398,7 +398,7 @@ healthchecker/
 ### 前提条件
 
 - AWS CLI 設定済み（`aws configure`）
-- Node.js 22.x インストール済み
+- Node.js 26.x インストール済み
 - Auth0 テナント作成済み
 - SES でメール送信元ドメイン/アドレスの検証済み
 
