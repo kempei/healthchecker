@@ -67,7 +67,7 @@ export class HealthCheckerStack extends cdk.Stack {
     const checkerFn = new lambdaNodejs.NodejsFunction(this, 'CheckerFunction', {
       functionName: 'hc-checker',
       entry: path.join(__dirname, '../../lambda/checker/index.ts'),
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: lambda.Runtime.NODEJS_26_X,
       timeout: cdk.Duration.seconds(60),
       memorySize: 256,
       environment: {
@@ -96,7 +96,7 @@ export class HealthCheckerStack extends cdk.Stack {
     const apiFn = new lambdaNodejs.NodejsFunction(this, 'ApiFunction', {
       functionName: 'hc-api',
       entry: path.join(__dirname, '../../lambda/api/index.ts'),
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: lambda.Runtime.NODEJS_26_X,
       timeout: cdk.Duration.seconds(30),
       memorySize: 256,
       environment: {
