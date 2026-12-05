@@ -441,6 +441,8 @@ aws ssm put-parameter \
 CDK はデプロイ時に `/app/healthchecker` を SSM から自動読み取りする。
 
 ```bash
+npm install          # リポジトリルート: Lambda バンドル用の esbuild
+(cd lambda/api && npm install)
 cd cdk
 npm install
 npx cdk bootstrap   # 初回のみ
